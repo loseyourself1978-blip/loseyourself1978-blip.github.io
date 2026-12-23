@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Treasure Tidy · Friend Challenge</title>
+<meta property="og:title" content="Can you tidy this room faster?">
+<meta property="og:description" content="A friend challenged you in Treasure Tidy. Same room, same items.">
+<meta property="og:type" content="website">
+<meta name="apple-itunes-app" content="app-id=6841757543">
+<style>
+  * { box-sizing:border-box; }
+  body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center; background:#fdf6ec; color:#4a3b2f; font:18px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+  main { width:100%; max-width:420px; padding:28px 20px; text-align:center; }
+  .name { color:#8a6a2a; font-weight:700; margin:0 0 20px; }
+  h1 { font-size:28px; line-height:1.3; margin:0 0 12px; }
+  .time { font-size:52px; font-weight:800; margin:8px 0 16px; color:#c9561f; font-variant-numeric:tabular-nums; }
+  a.b { display:block; padding:15px; border-radius:16px; margin:12px 0; font-weight:700; font-size:19px; text-decoration:none; }
+  .main { background:#b84a17; color:#fff; } .second { background:#efe2cf; color:#4a3b2f; }
+  .note { font-size:16px; color:#6b5847; }
+  [hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<main>
+  <p class="name">Treasure Tidy</p>
+  <h1 id="title">Can you tidy this room faster?</h1>
+  <div id="time" class="time" hidden></div>
+  <p id="body">Your friend tidied this room. You get the same room and the same items.</p>
+  <a id="get" class="b main" href="https://apps.apple.com/app/id6841757543">Get the game (free)</a>
+  <a id="open" class="b second" href="#" hidden>I have it: start the challenge</a>
+  <p id="note" class="note">After installing, come back to your chat and tap the link again.</p>
+  <p id="other" class="note" hidden>Treasure Tidy is on iPhone for now.</p>
+</main>
+<script>
+(function () {
+  var T = {
+    en: ["Can you tidy this room faster?", "Your friend tidied this room. You get the same room and the same items.", "Get the game (free)", "I have it: start the challenge", "After installing, come back to your chat and tap the link again.", "Treasure Tidy is on iPhone for now."],
+    "zh-Hans": ["你能整理得更快吗？", "好友整理完了这个房间。你会拿到同样的房间、同样的物品。", "免费下载游戏", "已安装，开始挑战", "装好后回到聊天，再点一次链接。", "Treasure Tidy 目前只有 iPhone 版。"],
+    "zh-Hant": ["你能整理得更快嗎？", "好友整理完了這個房間。你會拿到同樣的房間、同樣的物品。", "免費下載遊戲", "已安裝，開始挑戰", "裝好後回到聊天，再點一次連結。", "Treasure Tidy 目前只有 iPhone 版。"],
+    ja: ["もっと早く片付けられる？", "友だちがこの部屋を片付けました。同じ部屋、同じアイテムで挑戦できます。", "無料でダウンロード", "インストール済み：挑戦する", "インストール後、チャットに戻ってもう一度リンクをタップしてください。", "Treasure Tidy は現在 iPhone 版のみです。"],
+    ko: ["더 빨리 정리할 수 있나요?", "친구가 이 방을 정리했어요. 같은 방, 같은 물건으로 도전하세요.", "무료로 받기", "설치했어요: 도전 시작", "설치한 뒤 채팅으로 돌아가 링크를 다시 눌러 주세요.", "Treasure Tidy는 현재 iPhone에서만 이용할 수 있어요."],
+    es: ["¿Puedes ordenar más rápido?", "Tu amigo ordenó esta habitación. Tendrás la misma habitación y los mismos objetos.", "Descargar gratis", "Ya lo tengo: empezar el reto", "Después de instalarlo, vuelve al chat y toca el enlace otra vez.", "Treasure Tidy solo está disponible en iPhone por ahora."],
+    de: ["Räumst du schneller auf?", "Dein Freund hat dieses Zimmer aufgeräumt. Du bekommst dasselbe Zimmer und dieselben Gegenstände.", "Kostenlos laden", "Schon installiert: Herausforderung starten", "Geh nach der Installation zurück in den Chat und tippe noch einmal auf den Link.", "Treasure Tidy gibt es derzeit nur für das iPhone."],
+    fr: ["Peux-tu ranger plus vite ?", "Ton ami a rangé cette pièce. Tu auras la même pièce et les mêmes objets.", "Télécharger gratuitement", "Déjà installé : relever le défi", "Après l’installation, reviens dans la discussion et touche à nouveau le lien.", "Treasure Tidy est disponible uniquement sur iPhone pour l’instant."],
+    pt: ["Você arruma mais rápido?", "Seu amigo arrumou este quarto. Você terá o mesmo quarto e os mesmos itens.", "Baixar grátis", "Já tenho: começar o desafio", "Depois de instalar, volte à conversa e toque no link de novo.", "Por enquanto, Treasure Tidy só está disponível no iPhone."]
+  };
+  var l = navigator.language || "en", k = l.slice(0, 2).toLowerCase();
+  if (k === "zh") k = /hant|tw|hk|mo/i.test(l) ? "zh-Hant" : "zh-Hans";
+  if (!T[k]) k = "en";
+  document.documentElement.lang = k;
+  ["title", "body", "get", "open", "note", "other"].forEach(function (id, i) { document.getElementById(id).textContent = T[k][i]; });
+  var q = new URLSearchParams(location.search), d = q.get("d") || "", t = q.get("t") || "";
+  if (/^\d{1,4}$/.test(t) && +t > 0) {
+    var e = document.getElementById("time");
+    e.textContent = Math.floor(t / 60) + ":" + ("0" + t % 60).slice(-2);
+    e.hidden = false;
+  }
+  if (/^[A-Za-z0-9_-]{1,400}$/.test(d)) {
+    var o = document.getElementById("open");
+    o.href = "treasuretidy://battle?d=" + d;
+    o.hidden = false;
+  }
+  if (/Android/i.test(navigator.userAgent)) ["get", "open", "note"].forEach(function (id) { document.getElementById(id).hidden = true; }), document.getElementById("other").hidden = false;
+})();
+</script>
+</body>
+</html>

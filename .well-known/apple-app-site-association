@@ -1,0 +1,12 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["BZJWQJ352K.com.coinbounce.treasuretidy"],
+        "components": [
+          { "/": "/TreasureTidy/battle/*", "comment": "Friend challenge links" }
+        ]
+      }
+    ]
+  }
+}
