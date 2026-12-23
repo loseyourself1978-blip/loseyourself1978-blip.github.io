@@ -20,11 +20,15 @@
   a.b { display:block; padding:15px; border-radius:16px; margin:12px 0; font-weight:700; font-size:19px; text-decoration:none; }
   .main { background:#b84a17; color:#fff; } .second { background:#efe2cf; color:#4a3b2f; }
   .note { font-size:16px; color:#6b5847; }
+  .guide { background:#fff; border:3px solid #b84a17; border-radius:16px; padding:14px 16px; margin:0 0 18px; font-weight:700; }
+  .arrow { position:fixed; top:4px; right:22px; font-size:44px; line-height:1; color:#b84a17; font-weight:800; }
   [hidden] { display:none !important; }
 </style>
 </head>
 <body>
+<div id="arrow" class="arrow" aria-hidden="true" hidden>↑</div>
 <main>
+  <p id="guide" class="guide" role="status" hidden></p>
   <p class="name">Treasure Tidy</p>
   <h1 id="title">Can you tidy this room faster?</h1>
   <div id="time" class="time" hidden></div>
@@ -47,6 +51,17 @@
     fr: ["Peux-tu ranger plus vite ?", "Ton ami a rangé cette pièce. Tu auras la même pièce et les mêmes objets.", "Télécharger gratuitement", "Déjà installé : relever le défi", "Après l’installation, reviens dans la discussion et touche à nouveau le lien.", "Treasure Tidy est disponible uniquement sur iPhone pour l’instant."],
     pt: ["Você arruma mais rápido?", "Seu amigo arrumou este quarto. Você terá o mesmo quarto e os mesmos itens.", "Baixar grátis", "Já tenho: começar o desafio", "Depois de instalar, volte à conversa e toque no link de novo.", "Por enquanto, Treasure Tidy só está disponível no iPhone."]
   };
+  var G = {
+    en: ["This app blocks opening games. Tap ··· at the top right, choose to open in your browser (Safari), then tap “start the challenge”.", "Nothing happened? Open this page in Safari and tap the button again."],
+    "zh-Hans": ["微信不能直接打开游戏。请点右上角 ···，选择用浏览器（Safari）打开，再点「已安装，开始挑战」。", "没有反应？请用 Safari 打开这个页面，再点一次按钮。"],
+    "zh-Hant": ["微信不能直接打開遊戲。請點右上角 ···，選擇用瀏覽器（Safari）打開，再點「已安裝，開始挑戰」。", "沒有反應？請用 Safari 打開這個頁面，再點一次按鈕。"],
+    ja: ["このアプリからはゲームを開けません。右上の ··· からブラウザ（Safari）で開き、「挑戦する」をタップしてください。", "反応しない場合は、このページを Safari で開いてもう一度タップしてください。"],
+    ko: ["이 앱에서는 게임을 바로 열 수 없어요. 오른쪽 위 ··· 에서 브라우저(Safari)로 연 뒤 ‘도전 시작’을 눌러 주세요.", "반응이 없나요? 이 페이지를 Safari에서 열고 버튼을 다시 눌러 주세요."],
+    es: ["Esta app no permite abrir juegos. Toca ··· arriba a la derecha, abre la página en el navegador (Safari) y toca «empezar el reto».", "¿No pasa nada? Abre esta página en Safari y toca el botón otra vez."],
+    de: ["Diese App kann keine Spiele öffnen. Tippe oben rechts auf ···, öffne die Seite im Browser (Safari) und starte dann die Herausforderung.", "Nichts passiert? Öffne diese Seite in Safari und tippe noch einmal auf den Button."],
+    fr: ["Cette app ne peut pas ouvrir de jeux. Touche ··· en haut à droite, ouvre la page dans le navigateur (Safari), puis relève le défi.", "Rien ne se passe ? Ouvre cette page dans Safari et touche à nouveau le bouton."],
+    pt: ["Este app não abre jogos. Toque em ··· no canto superior direito, abra no navegador (Safari) e toque em “começar o desafio”.", "Nada aconteceu? Abra esta página no Safari e toque no botão de novo."]
+  };
   var l = navigator.language || "en", k = l.slice(0, 2).toLowerCase();
   if (k === "zh") k = /hant|tw|hk|mo/i.test(l) ? "zh-Hant" : "zh-Hans";
   if (!T[k]) k = "en";
@@ -62,6 +77,19 @@
     var o = document.getElementById("open");
     o.href = "treasuretidy://battle?d=" + d;
     o.hidden = false;
+    var guide = document.getElementById("guide"), wx = /MicroMessenger/i.test(navigator.userAgent);
+    if (wx && !/Android/i.test(navigator.userAgent)) {
+      // WeChat blocks both universal links and custom schemes: send people to the browser.
+      guide.textContent = G[k][0];
+      guide.hidden = document.getElementById("arrow").hidden = false;
+      o.hidden = true;
+    } else {
+      o.addEventListener("click", function () {
+        setTimeout(function () {
+          if (!document.hidden) { guide.textContent = G[k][1]; guide.hidden = false; }
+        }, 2500);
+      });
+    }
   }
   if (/Android/i.test(navigator.userAgent)) ["get", "open", "note"].forEach(function (id) { document.getElementById(id).hidden = true; }), document.getElementById("other").hidden = false;
 })();
